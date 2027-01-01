@@ -33,7 +33,6 @@
         }
     </script>
     <style>
-        /* Custom subtle patterns & scrollbar */
         .hero-pattern {
             background-color: #0f172a;
             background-image: radial-gradient(circle at 20% 20%, rgba(30, 64, 175, 0.45) 0%, transparent 45%),
@@ -54,7 +53,6 @@
             0% { transform: translateX(100%); }
             100% { transform: translateX(-100%); }
         }
-        /* Hide scrollbar for category pills on mobile */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -62,7 +60,6 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-        /* Toast animation */
         @keyframes slideInRight {
             from { transform: translateX(120%); opacity: 0; }
             to { transform: translateX(0); opacity: 1; }
@@ -74,7 +71,7 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
-    <!-- Announcement Ticker Banner (Frontend only) -->
+    <!-- Announcement Ticker Banner -->
     <div id="announcementBar" class="bg-brand-blue text-white text-xs sm:text-sm py-2 px-4 font-medium relative z-50 border-b border-blue-700/50">
         <div class="max-w-7xl mx-auto flex items-center gap-3">
             <span class="bg-brand-saffron text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider shrink-0 flex items-center gap-1">
@@ -92,7 +89,6 @@
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-20">
-                <!-- Brand Logo -->
                 <a href="#" onclick="switchView('frontend'); return false;" class="flex items-center gap-2.5 group">
                     <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-900 flex items-center justify-center text-white shadow-md shadow-blue-900/20 group-hover:scale-105 transition-transform">
                         <i class="fa-solid fa-building-columns text-lg sm:text-xl"></i>
@@ -107,7 +103,6 @@
                     </div>
                 </a>
 
-                <!-- Desktop Navigation -->
                 <nav id="frontendNavLinks" class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
                     <a href="#home" class="hover:text-brand-blue transition-colors">Home</a>
                     <a href="#services" class="hover:text-brand-blue transition-colors">Services</a>
@@ -115,25 +110,21 @@
                     <a href="#contact" class="hover:text-brand-blue transition-colors">Contact</a>
                 </nav>
 
-                <!-- Action Buttons -->
                 <div class="flex items-center gap-2 sm:gap-3">
                     <a href="tel:6261317222" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-2 rounded-lg transition-colors">
                         <i class="fa-solid fa-phone"></i> 6261317222
                     </a>
                     <button id="adminToggleBtn" onclick="handleAdminButtonClick()" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
                         <i class="fa-solid fa-user-shield text-brand-saffron"></i>
-                        <span id="adminBtnLabel">Admin Panel</span>
+                        <span id="adminBtnLabel">Admin Login</span>
                     </button>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- ========================================================= -->
-    <!-- FRONTEND VIEW (Customer-Facing Portal)                    -->
-    <!-- ========================================================= -->
+    <!-- FRONTEND VIEW -->
     <main id="frontendView" class="flex-1">
-
         <!-- Hero Section -->
         <section id="home" class="hero-pattern text-white relative overflow-hidden">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
@@ -157,7 +148,6 @@
                                 <i class="fa-solid fa-magnifying-glass-location"></i> Track Request
                             </a>
                         </div>
-                        <!-- Quick Stats Strip -->
                         <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
                             <div>
                                 <div class="font-display font-bold text-xl sm:text-2xl text-white" id="heroServiceCount">14+</div>
@@ -174,7 +164,6 @@
                         </div>
                     </div>
 
-                    <!-- Right Hero Card (Quick Office Info) -->
                     <div class="lg:col-span-5">
                         <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-5">
                             <div class="flex items-center justify-between border-b border-white/15 pb-4">
@@ -223,7 +212,6 @@
                     </div>
                 </div>
             </div>
-            <!-- Bottom wave divider -->
             <div class="w-full h-4 bg-gradient-to-r from-orange-500 via-white to-emerald-600"></div>
         </section>
 
@@ -235,24 +223,14 @@
                     <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-2">Our Online Services</h2>
                     <p class="text-slate-600 text-sm mt-1">Select a service below to submit your request online and get an instant Tracking ID.</p>
                 </div>
-                <!-- Search Box -->
                 <div class="relative w-full md:w-80">
                     <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
                     <input id="serviceSearchInput" type="text" placeholder="Search PAN, Ayushman, GST..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue shadow-sm">
                 </div>
             </div>
 
-            <!-- Category Filter Pills -->
-            <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-4">
-                <!-- Populated dynamically -->
-            </div>
-
-            <!-- Services Grid (2 cols on mobile, 3-4 on desktop) -->
-            <div id="servicesGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
-                <!-- Populated dynamically -->
-            </div>
-
-            <!-- Empty Search State -->
+            <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-4"></div>
+            <div id="servicesGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
             <div id="noServicesFound" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200 mt-4">
                 <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-3"></i>
                 <h3 class="font-bold text-slate-700">No services found</h3>
@@ -282,17 +260,15 @@
                         </button>
                     </form>
 
-                    <!-- Track Result Container -->
                     <div id="trackResult" class="mt-6 space-y-3 hidden"></div>
                 </div>
             </div>
         </section>
 
-        <!-- Contact & Footer Section -->
+        <!-- Footer -->
         <footer id="contact" class="bg-slate-900 text-slate-300 pt-12 pb-8">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-slate-800">
-                    <!-- Brand -->
                     <div class="space-y-4">
                         <div class="flex items-center gap-2.5">
                             <div class="w-10 h-10 rounded-xl bg-brand-blue flex items-center justify-center text-white">
@@ -311,7 +287,6 @@
                         </div>
                     </div>
 
-                    <!-- Contact Details -->
                     <div class="space-y-3 text-sm">
                         <h3 class="font-display font-bold text-white text-base mb-3">Contact Information</h3>
                         <p class="flex items-start gap-2.5">
@@ -329,7 +304,6 @@
                         </p>
                     </div>
 
-                    <!-- Quick Links -->
                     <div class="space-y-2.5 text-sm">
                         <h3 class="font-display font-bold text-white text-base mb-3">Quick Links</h3>
                         <ul class="space-y-2">
@@ -342,19 +316,16 @@
                     </div>
                 </div>
                 <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-                    <p>© 2026 Bharat Online Katghora. All rights reserved.</p>
+                    <p>© 2027 Bharat Online Katghora. All rights reserved.</p>
                     <p>Managed by Md. Farhan • Built for fast digital access</p>
                 </div>
             </div>
         </footer>
     </main>
 
-    <!-- ========================================================= -->
-    <!-- ADMIN PANEL VIEW (Backend-Style Management Console)       -->
-    <!-- ========================================================= -->
+    <!-- ADMIN PANEL VIEW -->
     <main id="adminView" class="hidden flex-1 bg-slate-100 min-h-[calc(100vh-80px)]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-            <!-- Admin Header -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
                     <div class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full mb-1">
@@ -373,7 +344,6 @@
                 </div>
             </div>
 
-            <!-- Admin Stats Cards -->
             <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mb-6">
                 <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
                     <div class="text-xs font-semibold text-slate-500">Total Orders</div>
@@ -397,7 +367,6 @@
                 </div>
             </div>
 
-            <!-- Admin Tabs -->
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <div class="flex border-b border-slate-200 overflow-x-auto no-scrollbar">
                     <button onclick="switchAdminTab('orders')" id="tabBtn-orders" class="admin-tab-btn px-5 py-3.5 text-sm font-bold border-b-2 border-brand-blue text-brand-blue whitespace-nowrap flex items-center gap-2 cursor-pointer">
@@ -411,13 +380,10 @@
                     </button>
                 </div>
 
-                <!-- Tab 1: Orders Management -->
                 <div id="adminTab-orders" class="p-4 sm:p-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                         <h2 class="font-display font-bold text-lg text-slate-900">Customer Service Requests</h2>
-                        <div class="flex items-center gap-2">
-                            <input id="adminOrderSearch" type="text" placeholder="Filter by ID, Name, Phone..." class="px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue">
-                        </div>
+                        <input id="adminOrderSearch" type="text" placeholder="Filter by ID, Name, Phone..." class="px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue">
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse min-w-[760px]">
@@ -432,17 +398,12 @@
                                     <th class="py-3 px-3 text-right">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody id="adminOrdersTableBody" class="divide-y divide-slate-100 text-sm">
-                                <!-- Populated dynamically -->
-                            </tbody>
+                            <tbody id="adminOrdersTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
                         </table>
                     </div>
-                    <div id="adminNoOrders" class="hidden text-center py-10 text-slate-500 text-sm">
-                        No orders found.
-                    </div>
+                    <div id="adminNoOrders" class="hidden text-center py-10 text-slate-500 text-sm">No orders found.</div>
                 </div>
 
-                <!-- Tab 2: Services CRUD -->
                 <div id="adminTab-services" class="p-4 sm:p-6 hidden">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                         <div>
@@ -465,14 +426,11 @@
                                     <th class="py-3 px-3 text-right">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody id="adminServicesTableBody" class="divide-y divide-slate-100 text-sm">
-                                <!-- Populated dynamically -->
-                            </tbody>
+                            <tbody id="adminServicesTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
                         </table>
                     </div>
                 </div>
 
-                <!-- Tab 3: Portal Settings -->
                 <div id="adminTab-settings" class="p-4 sm:p-6 hidden max-w-2xl space-y-6">
                     <div>
                         <h2 class="font-display font-bold text-lg text-slate-900">Announcement Banner</h2>
@@ -482,10 +440,9 @@
                             <i class="fa-solid fa-floppy-disk mr-1"></i> Save Banner Text
                         </button>
                     </div>
-
                     <div class="pt-6 border-t border-slate-200">
                         <h3 class="font-display font-bold text-base text-slate-900">Reset Demo Data</h3>
-                        <p class="text-xs text-slate-500 mb-3">Restore all default 14 Bharat Online services and sample orders. This clears custom local changes.</p>
+                        <p class="text-xs text-slate-500 mb-3">Restore all default 14 Bharat Online services and sample orders.</p>
                         <button onclick="resetDemoData()" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold text-sm px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
                             <i class="fa-solid fa-rotate-left mr-1"></i> Reset to Default Data
                         </button>
@@ -495,13 +452,9 @@
         </div>
     </main>
 
-    <!-- ========================================================= -->
-    <!-- MODALS                                                    -->
-    <!-- ========================================================= -->
-
-    <!-- 1. Service Application Modal -->
+    <!-- MODALS -->
     <div id="applyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in duration-200">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
             <div class="bg-gradient-to-r from-brand-blue to-indigo-800 p-5 text-white flex items-start justify-between">
                 <div>
                     <span id="applyServiceCategory" class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded">Category</span>
@@ -512,8 +465,6 @@
                     <i class="fa-solid fa-xmark text-xl"></i>
                 </button>
             </div>
-
-            <!-- Form State -->
             <form id="applyForm" class="p-5 space-y-4">
                 <input type="hidden" id="applyServiceId">
                 <div>
@@ -535,8 +486,6 @@
                     </button>
                 </div>
             </form>
-
-            <!-- Success Receipt State -->
             <div id="applySuccess" class="hidden p-6 text-center space-y-4">
                 <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl">
                     <i class="fa-solid fa-check"></i>
@@ -559,7 +508,7 @@
         </div>
     </div>
 
-    <!-- 2. Admin Login Modal -->
+    <!-- Secure Admin Login Modal (NO hardcoded credentials) -->
     <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden">
             <div class="bg-slate-900 p-5 text-white flex items-center justify-between">
@@ -572,13 +521,9 @@
                 </button>
             </div>
             <form id="loginForm" class="p-5 space-y-4">
-                <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-blue-800">
-                    <strong>Demo Credentials:</strong><br>
-                    Username: <code class="font-mono font-bold">admin</code> &nbsp;|&nbsp; Password: <code class="font-mono font-bold">bharat123</code>
-                </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Username</label>
-                    <input id="adminUser" type="text" required placeholder="admin" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue">
+                    <input id="adminUser" type="text" required placeholder="Enter admin username" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
@@ -592,7 +537,6 @@
         </div>
     </div>
 
-    <!-- 3. Admin Add/Edit Service Modal -->
     <div id="serviceFormModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
             <div class="bg-slate-900 p-5 text-white flex items-center justify-between">
@@ -638,7 +582,6 @@
         </div>
     </div>
 
-    <!-- 4. Simple Info/Policy Modal -->
     <div id="policyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-3">
             <div class="flex items-center justify-between">
@@ -654,14 +597,9 @@
         </div>
     </div>
 
-    <!-- Toast Notification Container -->
     <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] space-y-2 max-w-xs w-full pointer-events-none"></div>
 
-    <!-- Application Logic -->
     <script>
-        // ============================================================
-        // 1. DEFAULT DATA & STORAGE LAYER (localStorage persistence)
-        // ============================================================
         const STORAGE_KEY = 'bharat_online_katghora_v1';
 
         const DEFAULT_SERVICES = [
@@ -717,9 +655,6 @@
             }
         }
 
-        // ============================================================
-        // 2. UI HELPERS (Toast, Modals, View Switching)
-        // ============================================================
         function showToast(message, type = 'success') {
             const container = document.getElementById('toastContainer');
             const bg = type === 'error' ? 'bg-red-600' : type === 'info' ? 'bg-slate-800' : 'bg-emerald-600';
@@ -792,9 +727,6 @@
             }
         }
 
-        // ============================================================
-        // 3. FRONTEND RENDERING & INTERACTIONS
-        // ============================================================
         function renderAnnouncement() {
             document.getElementById('announcementText').textContent = appState.announcement;
         }
@@ -864,7 +796,6 @@
 
         document.getElementById('serviceSearchInput').addEventListener('input', renderFrontendServices);
 
-        // Apply Modal Logic
         function openApplyModal(serviceId) {
             const srv = appState.services.find(s => s.id === serviceId);
             if (!srv) return;
@@ -889,7 +820,7 @@
             const trackingId = `BO-${appState.nextOrderNum++}`;
             const today = new Date().toISOString().split('T')[0];
 
-            const newOrder = {
+            appState.orders.unshift({
                 id: trackingId,
                 customerName: name,
                 phone: phone,
@@ -899,12 +830,9 @@
                 date: today,
                 status: 'Pending',
                 notes: notes
-            };
-
-            appState.orders.unshift(newOrder);
+            });
             saveState();
 
-            // Populate receipt
             document.getElementById('receiptTrackingId').textContent = trackingId;
             const waText = encodeURIComponent(
                 `Hello Bharat Online Katghora,\n\nI have submitted a new service request:\n• Tracking ID: ${trackingId}\n• Service: ${srv.title} (₹${srv.fee})\n• Name: ${name}\n• Mobile: ${phone}\n• Notes: ${notes || 'N/A'}`
@@ -916,7 +844,6 @@
             showToast(`Order ${trackingId} submitted successfully!`);
         });
 
-        // Track Request Logic
         function getStatusBadge(status) {
             switch (status) {
                 case 'Pending': return 'bg-amber-100 text-amber-800 border-amber-200';
@@ -959,22 +886,42 @@
             `).join('');
         });
 
-        // ============================================================
-        // 4. ADMIN PANEL LOGIC (Login, Stats, Orders, Services CRUD)
-        // ============================================================
-        document.getElementById('loginForm').addEventListener('submit', function(e) {
+        // SECURE VERCEL API LOGIN
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             const u = document.getElementById('adminUser').value.trim();
             const p = document.getElementById('adminPass').value.trim();
-            if (u === 'admin' && p === 'bharat123') {
-                isAdminLoggedIn = true;
-                closeModal('loginModal');
-                switchView('admin');
-                showToast('Welcome back, Md. Farhan!');
-            } else {
-                const err = document.getElementById('loginError');
-                err.textContent = 'Invalid credentials. Hint: admin / bharat123';
+            const err = document.getElementById('loginError');
+            const submitBtn = this.querySelector('button[type="submit"]');
+
+            err.classList.add('hidden');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Checking...';
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: u, password: p })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    isAdminLoggedIn = true;
+                    closeModal('loginModal');
+                    switchView('admin');
+                    showToast('Welcome back, Md. Farhan!');
+                } else {
+                    err.textContent = data.message || 'Galat Username ya Password!';
+                    err.classList.remove('hidden');
+                }
+            } catch (error) {
+                err.textContent = 'Server error. Check karein ki Vercel par api/login.js deployed hai ya nahi.';
                 err.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Login to Dashboard';
             }
         });
 
@@ -1002,7 +949,6 @@
         }
 
         function renderAdminDashboard() {
-            // Stats
             const totalOrders = appState.orders.length;
             const pending = appState.orders.filter(o => o.status === 'Pending').length;
             const ready = appState.orders.filter(o => o.status === 'Ready for Pickup').length;
@@ -1086,7 +1032,6 @@
             showToast(`Order ${orderId} deleted.`, 'info');
         }
 
-        // Services CRUD
         function renderAdminServices() {
             const tbody = document.getElementById('adminServicesTableBody');
             tbody.innerHTML = appState.services.map(s => `
@@ -1126,96 +1071,4 @@
                 document.getElementById('serviceFormModalTitle').textContent = 'Edit Service';
                 document.getElementById('editServiceId').value = s.id;
                 document.getElementById('srvTitle').value = s.title;
-                document.getElementById('srvCategory').value = s.category;
-                document.getElementById('srvFee').value = s.fee;
-                document.getElementById('srvTime').value = s.time;
-                document.getElementById('srvDesc').value = s.desc;
-            } else {
-                document.getElementById('serviceFormModalTitle').textContent = 'Add New Service';
-                document.getElementById('editServiceId').value = '';
-            }
-            openModal('serviceFormModal');
-        }
-
-        document.getElementById('serviceCrudForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const id = document.getElementById('editServiceId').value;
-            const payload = {
-                title: document.getElementById('srvTitle').value.trim(),
-                category: document.getElementById('srvCategory').value,
-                fee: Number(document.getElementById('srvFee').value),
-                time: document.getElementById('srvTime').value.trim(),
-                desc: document.getElementById('srvDesc').value.trim()
-            };
-
-            if (id) {
-                const idx = appState.services.findIndex(s => s.id === id);
-                if (idx !== -1) {
-                    appState.services[idx] = { ...appState.services[idx], ...payload };
-                    showToast('Service updated successfully!');
-                }
-            } else {
-                appState.services.push({
-                    id: 's' + Date.now(),
-                    icon: 'fa-file-signature',
-                    active: true,
-                    ...payload
-                });
-                showToast('New service added to live website!');
-            }
-
-            saveState();
-            closeModal('serviceFormModal');
-            renderAdminDashboard();
-            renderFrontendServices();
-        });
-
-        function toggleServiceActive(id) {
-            const s = appState.services.find(item => item.id === id);
-            if (!s) return;
-            s.active = !s.active;
-            saveState();
-            renderAdminDashboard();
-            renderFrontendServices();
-            showToast(`"${s.title}" is now ${s.active ? 'visible' : 'hidden'} on site.`);
-        }
-
-        function deleteService(id) {
-            appState.services = appState.services.filter(s => s.id !== id);
-            saveState();
-            renderAdminDashboard();
-            renderFrontendServices();
-            showToast('Service removed.', 'info');
-        }
-
-        // Settings
-        function saveSettings() {
-            const text = document.getElementById('settingsAnnouncementInput').value.trim();
-            if (!text) return;
-            appState.announcement = text;
-            saveState();
-            renderAnnouncement();
-            showToast('Announcement banner updated!');
-        }
-
-        function resetDemoData() {
-            appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
-            saveState();
-            renderAnnouncement();
-            renderAdminDashboard();
-            renderFrontendServices();
-            document.getElementById('settingsAnnouncementInput').value = appState.announcement;
-            showToast('Demo data restored to default!', 'info');
-        }
-
-        // ============================================================
-        // 5. INITIALIZE APP
-        // ============================================================
-        window.addEventListener('DOMContentLoaded', () => {
-            renderAnnouncement();
-            renderCategoryFilters();
-            renderFrontendServices();
-        });
-    </script>
-</body>
-</html>
+                document.getElementBy
