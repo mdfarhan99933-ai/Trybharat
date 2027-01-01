@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.bharatonline.twa",
+        "sha256_cert_fingerprints": ["7A:C6:2A:3A:39:80:AD:08:C5:4D:1E:19:FD:A4:1D:5E:A5:3A:4F:22:E3:42:65:35:7E:69:B3:6B:7C:ED:1E:0E"]
+      }
+    }]
