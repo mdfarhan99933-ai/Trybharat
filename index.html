@@ -1071,4 +1071,92 @@
                 document.getElementById('serviceFormModalTitle').textContent = 'Edit Service';
                 document.getElementById('editServiceId').value = s.id;
                 document.getElementById('srvTitle').value = s.title;
-                document.getElementBy
+                document.getElementById('srvCategory').value = s.category;
+                document.getElementById('srvFee').value = s.fee;
+                document.getElementById('srvTime').value = s.time;
+                document.getElementById('srvDesc').value = s.desc;
+            } else {
+                document.getElementById('serviceFormModalTitle').textContent = 'Add New Service';
+                document.getElementById('editServiceId').value = '';
+            }
+            openModal('serviceFormModal');
+        }
+
+        document.getElementById('serviceCrudForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const id = document.getElementById('editServiceId').value;
+            const payload = {
+                title: document.getElementById('srvTitle').value.trim(),
+                category: document.getElementById('srvCategory').value,
+                fee: Number(document.getElementById('srvFee').value),
+                time: document.getElementById('srvTime').value.trim(),
+                desc: document.getElementById('srvDesc').value.trim()
+            };
+
+            if (id) {
+                const idx = appState.services.findIndex(s => s.id === id);
+                if (idx !== -1) {
+                    appState.services[idx] = { ...appState.services[idx], ...payload };
+                    showToast('Service updated successfully!');
+                }
+            } else {
+                appState.services.push({
+                    id: 's' + Date.now(),
+                    icon: 'fa-file-signature',
+                    active: true,
+                    ...payload
+                });
+                showToast('New service added to live website!');
+            }
+
+            saveState();
+            closeModal('serviceFormModal');
+            renderAdminDashboard();
+            renderFrontendServices();
+        });
+
+        function toggleServiceActive(id) {
+            const s = appState.services.find(item => item.id === id);
+            if (!s) return;
+            s.active = !s.active;
+            saveState();
+            renderAdminDashboard();
+            renderFrontendServices();
+            showToast(`"${s.title}" is now ${s.active ? 'visible' : 'hidden'} on site.`);
+        }
+
+        function deleteService(id) {
+            appState.services = appState.services.filter(s => s.id !== id);
+            saveState();
+            renderAdminDashboard();
+            renderFrontendServices();
+            showToast('Service removed.', 'info');
+        }
+
+        function saveSettings() {
+            const text = document.getElementById('settingsAnnouncementInput').value.trim();
+            if (!text) return;
+            appState.announcement = text;
+            saveState();
+            renderAnnouncement();
+            showToast('Announcement banner updated!');
+        }
+
+        function resetDemoData() {
+            appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            saveState();
+            renderAnnouncement();
+            renderAdminDashboard();
+            renderFrontendServices();
+            document.getElementById('settingsAnnouncementInput').value = appState.announcement;
+            showToast('Demo data restored to default!', 'info');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAnnouncement();
+            renderCategoryFilters();
+            renderFrontendServices();
+        });
+    </script>
+</body>
+</html>
