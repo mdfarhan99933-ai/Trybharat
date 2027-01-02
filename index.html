@@ -877,7 +877,7 @@
             }
         }
 
-        // Track Order directly from Supabase
+        // Track Order securely via Supabase RPC
         document.getElementById('trackForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             const q = document.getElementById('trackInput').value.trim();
@@ -886,9 +886,7 @@
             resultBox.innerHTML = `<div class="text-center text-sm text-slate-500 py-2">Checking status...</div>`;
 
             const { data: matches, error } = await supabaseClient
-                .from('orders')
-                .select('*')
-                .or(`id.ilike.${q},phone.eq.${q}`);
+                .rpc('track_order', { search_query: q });
 
             if (error || !matches || matches.length === 0) {
                 resultBox.innerHTML = `
